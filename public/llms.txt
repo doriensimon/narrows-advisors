@@ -15,7 +15,7 @@ Full text of all guides in one file: https://narrowsadvisors.com/llms-full.txt
 
 ## What Narrows Advisors does
 
-For practices: audit denials, staffing and workflows to find the largest RCM opportunities; re-engineer processes and prepare staff so automation can take real volume; run vendor procurement and selection; and support integration, SOPs and monitoring so AI savings show up in A/R and staff time.
+For healthcare providers: audit denials, staffing and workflows to find the largest RCM opportunities; re-engineer processes and prepare staff so automation can take real volume; run vendor procurement and selection; and support integration, SOPs and monitoring so AI savings show up in A/R and staff time.
 
 For AI and RCM vendors: fractional sales engineering, including technical prospect-call support, early disqualification of bad-fit deals, ROI and denial-reduction narratives, pricing and integration modeling, and written sales-to-delivery hand-offs.
 

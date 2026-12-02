@@ -40,7 +40,7 @@ export const MOBILE_NAV_ROWS = [
   { id: 'contact', label: 'Contact', icon: 'lucide:mail', meta: 'Book time directly', href: BOOKING_URL },
 ] as const;
 
-export const TAGLINE = 'Fractional RCM AI strategy for practices and AI vendors selling into revenue cycle.';
+export const TAGLINE = 'Fractional RCM AI strategy for healthcare providers and AI vendors selling into revenue cycle.';
 export const CONTACT_EMAIL = 'contact@narrowsadvisors.com';
 export const LOCATION = 'Seattle, WA';
 
@@ -261,7 +261,7 @@ export const HOME_FAQS = [
 
 export const AT_A_GLANCE = [
   { label: 'Firm', value: 'Narrows Advisors' },
-  { label: 'What it does', value: 'Fractional RCM (revenue cycle management) AI strategy for practices, and fractional sales engineering for AI/RCM vendors' },
+  { label: 'What it does', value: 'Fractional RCM (revenue cycle management) AI strategy for healthcare providers, and fractional sales engineering for AI/RCM vendors' },
   { label: 'Founder', value: 'Dorien Simon (Stanford computer science; formerly Palantir, Thoughtful AI, Smarter Technologies)' },
   { label: 'Founded', value: '2026' },
   { label: 'Location', value: 'Seattle, WA, serving clients across the United States' },
