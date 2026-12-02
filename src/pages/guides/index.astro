@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PanelCard from '../../components/PanelCard.astro';
+import Button from '../../components/Button.astro';
+import EmberRule from '../../components/EmberRule.astro';
+import { GUIDES, GUIDES_UPDATED, SITE_URL } from '../../data/guides';
+import { BOOKING_URL } from '../../data/site';
+
+const jsonLd = [
+  {
+    '@type': 'CollectionPage',
+    '@id': `${SITE_URL}/guides/#page`,
+    url: `${SITE_URL}/guides/`,
+    name: 'Guides: AI in Revenue Cycle Management',
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    dateModified: GUIDES_UPDATED,
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: GUIDES.map((g, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: `${SITE_URL}/guides/${g.slug}/`,
+        name: g.h1,
+      })),
+    },
+  },
+];
+---
+
+<BaseLayout
+  title="AI in Revenue Cycle: Guides and Answers | Narrows Advisors"
+  description="Plain-language answers on AI in revenue cycle management: choosing vendors, prior auth automation, savings math, readiness and denials."
+  activeNav="Guides"
+  activeRail="guides"
+  mobileTitle="Guides"
+  jsonLd={jsonLd}
+>
+  <div class="wrap">
+    <section class="intro">
+      <div class="eyebrow">Guides</div>
+      <h1>Answers on using AI in your revenue cycle</h1>
+      <p class="lead">
+        Short, answer-first guides for practice leaders weighing automation. The common thread: build the plan first, then choose the vendor.
+      </p>
+    </section>
+
+    <PanelCard title="All guides" padded>
+      <ul class="list">
+        {GUIDES.map((g) => (
+          <li>
+            <a href={`/guides/${g.slug}/`} class="title">{g.h1}</a>
+            <p>{g.answer.split('. ')[0]}.</p>
+          </li>
+        ))}
+      </ul>
+      <EmberRule style="margin-top: 24px" />
+      <div class="cta">
+        <Button href={BOOKING_URL}>Talk through your plan</Button>
+      </div>
+    </PanelCard>
+    <p class="updated">Last updated {GUIDES_UPDATED}</p>
+  </div>
+</BaseLayout>
+
+<style>
+  .wrap { background: var(--neutral-100); padding: 28px 24px; }
+  .intro { padding-bottom: 20px; }
+  .eyebrow { font-family: var(--font-display); font-size: 12px; font-weight: 600; letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--ember); }
+  h1 { font-family: var(--font-display); font-size: 34px; font-weight: 600; line-height: 1.25; color: var(--text-heading); max-width: 760px; margin-top: 14px; }
+  .lead { font-size: 16px; line-height: 1.7; color: var(--text-muted); max-width: 680px; margin-top: 14px; }
+  .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+  .title { font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--text-heading); }
+  .list p { margin-top: 6px; font-size: 14.5px; line-height: 1.65; color: var(--text-muted); max-width: 720px; }
+  .cta { margin-top: 22px; }
+  .updated { margin-top: 12px; font-size: 12px; color: var(--text-faint); }
+  @media (max-width: 860px) { .wrap { padding: 16px; } h1 { font-size: 24px; } }
+</style>

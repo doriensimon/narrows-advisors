@@ -14,6 +14,9 @@ interface Props {
   activeRail: string;
   mobileTitle: string;
   mobileSubline?: string;
+  /** Extra JSON-LD objects for this page (Article, FAQPage, BreadcrumbList...) */
+  jsonLd?: object[];
+  ogType?: 'website' | 'article';
 }
 
 const {
@@ -23,7 +26,10 @@ const {
   activeRail,
   mobileTitle,
   mobileSubline,
+  jsonLd = [],
+  ogType = 'website',
 } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://narrowsadvisors.com').href;
 ---
 
 <html lang="en">
@@ -33,7 +39,16 @@ const {
     <link rel="icon" href="/brand/mark-slate.svg" type="image/svg+xml" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:site_name" content="Narrows Advisors" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <StructuredData />
+    {jsonLd.map((obj) => <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...obj })} />)}
   </head>
   <body>
     <MobileTopBar title={mobileTitle} subline={mobileSubline} />

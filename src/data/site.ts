@@ -6,6 +6,7 @@ export const NAV_ITEMS = [
   { label: 'Home', href: '/' },
   { label: 'Practices', href: '/practices/' },
   { label: 'Vendors', href: '/vendors/' },
+  { label: 'Guides', href: '/guides/' },
   { label: 'About', href: '/about/' },
   { label: 'Contact', href: BOOKING_URL },
 ] as const;
@@ -22,6 +23,7 @@ export const RAIL_ITEMS: RailItem[] = [
   { id: 'home', label: 'Home', icon: 'lucide:layout-grid', href: '/' },
   { id: 'practices', label: 'Practices', icon: 'lucide:stethoscope', href: '/practices/' },
   { id: 'vendors', label: 'Vendors', icon: 'lucide:cpu', href: '/vendors/' },
+  { id: 'guides', label: 'Guides', icon: 'lucide:book-open', href: '/guides/' },
   { id: 'claims', label: 'Claims', icon: 'lucide:file-text', disabled: true },
   { id: 'denials', label: 'Denials', icon: 'lucide:alert-triangle', disabled: true },
   { id: 'reports', label: 'Reports', icon: 'lucide:bar-chart-3', disabled: true },
@@ -33,6 +35,7 @@ export const MOBILE_NAV_ROWS = [
   { id: 'home', label: 'Home', icon: 'lucide:layout-grid', meta: 'Overview & key metrics', href: '/' },
   { id: 'practices', label: 'Practices', icon: 'lucide:stethoscope', meta: 'Billing & operations audits', href: '/practices/' },
   { id: 'vendors', label: 'Vendors', icon: 'lucide:cpu', meta: 'Selling into revenue cycle', href: '/vendors/' },
+  { id: 'guides', label: 'Guides', icon: 'lucide:book-open', meta: 'Answers on AI in revenue cycle', href: '/guides/' },
   { id: 'about', label: 'About', icon: 'lucide:user', meta: 'Background & experience', href: '/about/' },
   { id: 'contact', label: 'Contact', icon: 'lucide:mail', meta: 'Book time directly', href: BOOKING_URL },
 ] as const;
@@ -234,3 +237,34 @@ export const ABOUT_TIMELINE = [
   { title: 'Narrows Advisors', detail: 'Fractional RCM AI Strategy' },
 ];
 
+
+// ---------------------------------------------------------------- Answer-first content (home)
+
+export const HOME_FAQS = [
+  {
+    q: 'Who are the best AI vendors for revenue cycle automation?',
+    a: "It depends on your workflows, payers and systems, which is why the plan comes first. Vendors in this space tend to make similar promises, and the difference between a good and a failed deployment is usually readiness and fit, not the logo. Narrows Advisors builds the plan, then runs vendor selection against it.",
+  },
+  {
+    q: 'What does a fractional RCM AI strategy engagement include?',
+    a: 'An audit of denials, staffing and workflows to find the biggest opportunities; process re-engineering so automation can take real volume; vendor search, vetting and selection; and integration support, SOPs and monitoring so savings show up in A/R and staff time.',
+  },
+  {
+    q: 'How much of my revenue cycle can AI automate?',
+    a: "Automation can handle the majority of cases in a well-planned workflow, with roughly one in five cases remaining exceptions that need a person. Your number depends on your payers, documentation and process consistency, which is what the audit measures.",
+  },
+  {
+    q: 'Who is Narrows Advisors for?',
+    a: 'Practices and healthcare organizations that want AI in their revenue cycle and need the labor savings to be real, and AI or RCM vendors that want dedicated fractional sales-engineering support. The firm is based in Seattle, WA.',
+  },
+];
+
+export const AT_A_GLANCE = [
+  { label: 'Firm', value: 'Narrows Advisors' },
+  { label: 'What it does', value: 'Fractional RCM (revenue cycle management) AI strategy for practices, and fractional sales engineering for AI/RCM vendors' },
+  { label: 'Founder', value: 'Dorien Simon (Stanford computer science; formerly Palantir, Thoughtful AI, Smarter Technologies)' },
+  { label: 'Founded', value: '2026' },
+  { label: 'Location', value: 'Seattle, WA, serving clients across the United States' },
+  { label: 'Track record', value: '$21M+ in RCM AI deals scoped, sold and delivered; 15+ implementations; 50+ vendor demos' },
+  { label: 'Contact', value: CONTACT_EMAIL },
+];

@@ -5,12 +5,21 @@ import PlanOfCare from '../components/PlanOfCare.astro';
 import Vitals from '../components/Vitals.astro';
 import PracticeAreasPipeline from '../components/PracticeAreasPipeline.astro';
 import InNetworkLogos from '../components/InNetworkLogos.astro';
-import { HOME_HERO, BOOKING_URL } from '../data/site';
+import PanelCard from '../components/PanelCard.astro';
+import { HOME_HERO, BOOKING_URL, HOME_FAQS, AT_A_GLANCE } from '../data/site';
+import { GUIDES } from '../data/guides';
+
+const faqJsonLd = [{
+  '@type': 'FAQPage',
+  mainEntity: HOME_FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+}];
+const featured = GUIDES.slice(0, 4);
 ---
 
 <BaseLayout
-  title="Narrows Advisors — Fractional AI RCM Strategy"
-  description="Fractional RCM AI strategy for practices and AI vendors selling into revenue cycle."
+  title="Fractional AI RCM Strategy for Practices | Narrows Advisors"
+  description="Seattle RCM AI strategy firm. Get a plan, real labor savings and the right vendor for AI in your revenue cycle, before you sign with anyone."
+  jsonLd={faqJsonLd}
   activeNav="Home"
   activeRail="home"
   mobileTitle="Narrows Advisors"
@@ -38,6 +47,38 @@ import { HOME_HERO, BOOKING_URL } from '../data/site';
 
     <div class="row-full">
       <InNetworkLogos />
+    </div>
+
+    <div class="row-full">
+      <PanelCard title="Where should you start with AI in revenue cycle?" padded>
+        <h2 class="answer-h">Start with a plan, not a vendor.</h2>
+        <p class="answer-p">
+          Whether you are asking who the best prior authorization, denials or claims automation vendors are, the first move is the same: measure where your team's hours and denials come from, decide what automation should own, get workflows and staff ready, then choose a vendor against that plan. Vendors tend to sound alike, and the savings you were promised depend on the plan underneath.
+        </p>
+        <ul class="guide-links">
+          {featured.map((g) => <li><a href={`/guides/${g.slug}/`}>{g.h1}</a></li>)}
+          <li><a href="/guides/">See all guides</a></li>
+        </ul>
+      </PanelCard>
+    </div>
+
+    <div class="row-full">
+      <PanelCard title="Common questions" padded>
+        {HOME_FAQS.map((f) => (
+          <div class="faq">
+            <h3>{f.q}</h3>
+            <p>{f.a}</p>
+          </div>
+        ))}
+      </PanelCard>
+    </div>
+
+    <div class="row-full">
+      <PanelCard title="Narrows Advisors at a glance" padded tone="stone">
+        <dl class="glance">
+          {AT_A_GLANCE.map((r) => (<><dt>{r.label}</dt><dd>{r.value}</dd></>))}
+        </dl>
+      </PanelCard>
     </div>
   </div>
 </BaseLayout>
@@ -82,6 +123,15 @@ import { HOME_HERO, BOOKING_URL } from '../data/site';
     margin-top: 24px;
   }
 
+  .answer-h { font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--text-heading); }
+  .answer-p { font-size: 15.5px; line-height: 1.75; margin-top: 10px; max-width: 760px; }
+  .guide-links { margin: 14px 0 0; padding-left: 20px; display: grid; gap: 6px; font-size: 15px; }
+  .faq + .faq { margin-top: 16px; }
+  .faq h3 { font-family: var(--font-display); font-size: 16.5px; font-weight: 600; color: var(--text-heading); }
+  .faq p { margin-top: 6px; font-size: 15px; line-height: 1.7; max-width: 760px; }
+  .glance { display: grid; grid-template-columns: 170px 1fr; gap: 8px 16px; margin: 0; font-size: 14.5px; line-height: 1.6; }
+  .glance dt { font-weight: 600; color: var(--text-heading); }
+  .glance dd { margin: 0; }
   .row-2col {
     display: grid;
     grid-template-columns: 2fr 1fr;
@@ -106,6 +156,8 @@ import { HOME_HERO, BOOKING_URL } from '../data/site';
     .body-copy {
       font-size: 14px;
     }
+    .glance { grid-template-columns: 1fr; gap: 2px; }
+    .glance dd { margin-bottom: 8px; }
     .row-2col {
       grid-template-columns: 1fr;
       gap: 12px;
