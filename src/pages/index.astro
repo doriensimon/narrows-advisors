@@ -29,6 +29,7 @@ const featured = GUIDES.slice(0, 4);
     <section class="hero">
       <div class="eyebrow">{HOME_HERO.eyebrow}</div>
       <h1>{HOME_HERO.headline}</h1>
+      <p class="audience">{HOME_HERO.audience}</p>
       <p class="body-copy">{HOME_HERO.body}</p>
       <div class="actions">
         <Button href={BOOKING_URL} variant="accent">Schedule a call</Button>
@@ -109,6 +110,14 @@ const featured = GUIDES.slice(0, 4);
     max-width: 780px;
     margin-top: 16px;
   }
+  .audience {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-heading);
+    max-width: 680px;
+    margin-top: 12px;
+  }
   .body-copy {
     font-size: 16px;
     line-height: 1.7;
@@ -152,6 +161,9 @@ const featured = GUIDES.slice(0, 4);
     }
     h1 {
       font-size: 24px;
+    }
+    .audience {
+      font-size: 15px;
     }
     .body-copy {
       font-size: 14px;

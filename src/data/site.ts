@@ -48,7 +48,8 @@ export const LOCATION = 'Seattle, WA';
 
 export const HOME_HERO = {
   eyebrow: 'Fractional AI RCM Strategy',
-  headline: "You want AI for your revenue cycle. I make sure you get the labor savings you're promised.",
+  headline: 'Find out exactly how much of your revenue cycle you can automate, what it saves, and how to get there, in 30 days, with no patient data.',
+  audience: 'For RCM companies, consultants and healthcare providers.',
   body: "I find where the time and money are actually going, get your workflows into a shape where automation can take real volume, and help you pick the vendor that can deliver the savings we calculated.",
 };
 
@@ -241,6 +242,10 @@ export const ABOUT_TIMELINE = [
 // ---------------------------------------------------------------- Answer-first content (home)
 
 export const HOME_FAQS = [
+  {
+    q: 'What does Narrows Advisors do?',
+    a: 'Narrows Advisors helps you find out exactly how much of your revenue cycle you can automate, what it saves, and how to get there, in 30 days, with no patient data. In a 30-day automation assessment that needs no PHI or PII, it measures how much of your revenue cycle can be automated, shows the path to get there, states the expected impact and the cost, and guides you through it. It works with RCM companies, consultants and healthcare providers.',
+  },
   {
     q: 'Who are the best AI vendors for revenue cycle automation?',
     a: "It depends on your workflows, payers and systems, which is why the plan comes first. Vendors in this space tend to make similar promises, and the difference between a good and a failed deployment is usually readiness and fit, not the logo. Narrows Advisors builds the plan, then runs vendor selection against it.",
