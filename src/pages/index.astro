@@ -29,7 +29,6 @@ const featured = GUIDES.slice(0, 4);
     <section class="hero">
       <div class="eyebrow">{HOME_HERO.eyebrow}</div>
       <h1>{HOME_HERO.headline}</h1>
-      <p class="audience">{HOME_HERO.audience}</p>
       <p class="body-copy">{HOME_HERO.body}</p>
       <div class="actions">
         <Button href={BOOKING_URL} variant="accent">Schedule a call</Button>
@@ -64,12 +63,15 @@ const featured = GUIDES.slice(0, 4);
     </div>
 
     <div class="row-full">
-      <PanelCard title="Common questions" padded>
+      <PanelCard title="Common questions">
         {HOME_FAQS.map((f) => (
-          <div class="faq">
-            <h3>{f.q}</h3>
+          <details class="faq">
+            <summary>
+              <span class="faq-icon" aria-hidden="true"></span>
+              <h3>{f.q}</h3>
+            </summary>
             <p>{f.a}</p>
-          </div>
+          </details>
         ))}
       </PanelCard>
     </div>
@@ -110,14 +112,6 @@ const featured = GUIDES.slice(0, 4);
     max-width: 780px;
     margin-top: 16px;
   }
-  .audience {
-    font-family: var(--font-display);
-    font-size: 17px;
-    font-weight: 600;
-    color: var(--text-heading);
-    max-width: 680px;
-    margin-top: 12px;
-  }
   .body-copy {
     font-size: 16px;
     line-height: 1.7;
@@ -135,9 +129,15 @@ const featured = GUIDES.slice(0, 4);
   .answer-h { font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--text-heading); }
   .answer-p { font-size: 15.5px; line-height: 1.75; margin-top: 10px; max-width: 760px; }
   .guide-links { margin: 14px 0 0; padding-left: 20px; display: grid; gap: 6px; font-size: 15px; }
-  .faq + .faq { margin-top: 16px; }
-  .faq h3 { font-family: var(--font-display); font-size: 16.5px; font-weight: 600; color: var(--text-heading); }
-  .faq p { margin-top: 6px; font-size: 15px; line-height: 1.7; max-width: 760px; }
+  .faq { border-bottom: var(--border-inner); }
+  .faq:last-child { border-bottom: 0; }
+  .faq summary { list-style: none; display: flex; align-items: center; gap: 8px; padding: 11px 16px; cursor: pointer; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq-icon { width: 14px; flex: 0 0 14px; font-family: var(--font-mono); font-size: 13px; color: var(--ember); }
+  .faq-icon::before { content: '+'; }
+  .faq[open] .faq-icon::before { content: '\2013'; }
+  .faq h3 { margin: 0; font-family: var(--font-display); font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--text-heading); }
+  .faq p { margin: 0; padding: 0 16px 14px 38px; font-size: 13.5px; line-height: 1.6; color: var(--text-muted); max-width: 800px; }
   .glance { display: grid; grid-template-columns: 170px 1fr; gap: 8px 16px; margin: 0; font-size: 14.5px; line-height: 1.6; }
   .glance dt { font-weight: 600; color: var(--text-heading); }
   .glance dd { margin: 0; }
@@ -161,9 +161,6 @@ const featured = GUIDES.slice(0, 4);
     }
     h1 {
       font-size: 24px;
-    }
-    .audience {
-      font-size: 15px;
     }
     .body-copy {
       font-size: 14px;

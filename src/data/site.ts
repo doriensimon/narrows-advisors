@@ -48,9 +48,8 @@ export const LOCATION = 'Seattle, WA';
 
 export const HOME_HERO = {
   eyebrow: 'Fractional AI RCM Strategy',
-  headline: 'Find out exactly how much of your revenue cycle you can automate, what it saves, and how to get there, in 30 days, with no patient data.',
-  audience: 'For RCM companies, consultants and healthcare providers.',
-  body: "I find where the time and money are actually going, get your workflows into a shape where automation can take real volume, and help you pick the vendor that can deliver the savings we calculated.",
+  headline: 'Know what you can automate in 30 days.',
+  body: 'Find out exactly how much of your revenue cycle you can automate, what it saves, and how to get there, in 30 days, with no patient data. For RCM companies, consultants and healthcare providers.',
 };
 
 export const HOME_STAGE_ITEMS = [
@@ -244,7 +243,7 @@ export const ABOUT_TIMELINE = [
 export const HOME_FAQS = [
   {
     q: 'What does Narrows Advisors do?',
-    a: 'Narrows Advisors helps you find out exactly how much of your revenue cycle you can automate, what it saves, and how to get there, in 30 days, with no patient data. In a 30-day automation assessment that needs no PHI or PII, it measures how much of your revenue cycle can be automated, shows the path to get there, states the expected impact and the cost, and guides you through it. It works with RCM companies, consultants and healthcare providers.',
+    a: 'In 30 days, with no patient data, Narrows Advisors tells you exactly how much of your revenue cycle you can automate, what it saves, and how to get there. You get the path, the expected impact and the cost, plus help through the rollout. It works with RCM companies, consultants and healthcare providers.',
   },
   {
     q: 'Who are the best AI vendors for revenue cycle automation?',
