@@ -48,7 +48,7 @@ export const LOCATION = 'Seattle, WA';
 
 export const HOME_HERO = {
   eyebrow: 'Fractional AI RCM Strategy',
-  headline: 'Know what you can automate in 30 days.',
+  headline: 'See exactly what your revenue cycle can automate.',
   body: 'Find out exactly how much of your revenue cycle you can automate, what it saves, and how to get there, in 30 days, with no patient data. For RCM companies, consultants and healthcare providers.',
 };
 
